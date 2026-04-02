@@ -8,7 +8,7 @@
 #   docker run -p 8000:8000 incident-response-env:latest
 #
 # Validate:
-#   openenv validate --url http://localhost:8000
+#   openenv validate --url http://localhost:7860
 
 FROM python:3.11-slim
 
@@ -32,11 +32,11 @@ COPY . /app
 # PYTHONPATH so `from models import ...` works from /app
 ENV PYTHONPATH="/app:$PYTHONPATH"
 
-EXPOSE 8000
+EXPOSE 7860
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
-    CMD curl -sf -X POST http://localhost:8000/reset \
+    CMD curl -sf -X POST http://localhost:7860/reset \
         -H "Content-Type: application/json" \
         -d '{}' || exit 1
 
-CMD ["uvicorn", "server.app:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "2"]
+CMD ["uvicorn", "server.app:app", "--host", "0.0.0.0", "--port", "7860", "--workers", "2"]
