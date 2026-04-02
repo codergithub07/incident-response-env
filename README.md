@@ -2,7 +2,7 @@
 title: IT Incident Response OpenEnv
 emoji: 🚨
 colorFrom: red
-colorTo: orange
+colorTo: red
 sdk: docker
 pinned: false
 tags:
